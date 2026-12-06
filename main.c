@@ -17,10 +17,7 @@
 #define MAX_LINE_LENGTH 180
 #define LEFT_WIDTH     58
 
-/* ================================================================
-   SHARED DATA AND FUNCTION DECLARATIONS
-   All team members use these common definitions.
-   ================================================================ */
+/* FUNCTION DECLARATIONS  */
 
 typedef enum
 {
