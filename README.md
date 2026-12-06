@@ -95,10 +95,10 @@ Completed University Project.
 
 ## Contributors
 
-- Syed Tahsin Reza
 - Md. Mominul Alam
 - Nahidul Islam Anim
 - Nafij Hossain Lubdhak
+- Syed Tahsin Reza
 
 ---
 

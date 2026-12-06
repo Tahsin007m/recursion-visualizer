@@ -58,8 +58,7 @@ long long fibonacci(int n, int depth);
 long long sumNatural(int n, int depth);
 long long powerInteger(int base, int exponent, int depth);
 void buildProof(Algorithm algorithm, int first, int second, Proof *proof);
-void printTwoPanels(Algorithm algorithm, int first, int second,
-                    long long result, const Proof *proof);
+void printTwoPanels(Algorithm algorithm, int first, int second, long long result, const Proof *proof);
 void runSelectedAlgorithm(Algorithm algorithm);
 void showMenu(void);
 int readInteger(const char *prompt, int minimum, int maximum);
