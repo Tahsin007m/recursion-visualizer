@@ -1,0 +1,7 @@
+Project Requirements
+====================
+
+1. GCC (GNU Compiler Collection) or any compatible C compiler.
+2. Standard C Library (stdio.h and stdarg.h).
+
+No external libraries or additional dependencies are required.
