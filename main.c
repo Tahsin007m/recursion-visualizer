@@ -225,6 +225,138 @@ long long powerInteger(int base, int exponent, int depth)
 }
 
 
+/* ================================================================
+   PERSON 4 - MENU, INPUT VALIDATION, AND INTEGRATION
+   ================================================================ */
+
+int readInteger(const char *prompt, int minimum, int maximum)
+{
+    int value;
+    int status;
+    int character;
+
+    while (1)
+    {
+        printf("%s", prompt);
+        status = scanf("%d", &value);
+
+        if (status == 1)
+        {
+            while ((character = getchar()) != '\n' && character != EOF)
+            {
+                /* Clear any extra characters from the input line. */
+            }
+
+            if (value >= minimum && value <= maximum)
+            {
+                return value;
+            }
+
+            printf("Please enter a value from %d to %d.\n",
+                   minimum, maximum);
+        }
+        else
+        {
+            if (status == EOF)
+            {
+                printf("\nInput ended. Exiting.\n");
+                return minimum - 1;
+            }
+
+            printf("Invalid input. Please enter a whole number.\n");
+
+            while ((character = getchar()) != '\n' && character != EOF)
+            {
+                /* Clear invalid input. */
+            }
+        }
+    }
+}
+
+void runSelectedAlgorithm(Algorithm algorithm)
+{
+    int first;
+    int second = 0;
+    long long result = 0;
+    Proof proof;
+
+    if (algorithm == ALG_FACTORIAL)
+    {
+        first = readInteger("Enter n (0 to 20): ", 0, 20);
+    }
+    else if (algorithm == ALG_FIBONACCI)
+    {
+        first = readInteger("Enter n (0 to 20): ", 0, 20);
+    }
+    else if (algorithm == ALG_SUM)
+    {
+        first = readInteger("Enter n (0 to 100): ", 0, 100);
+    }
+    else
+    {
+        first = readInteger("Enter the base (-10 to 10): ", -10, 10);
+
+        second = readInteger("Enter exponent (0 to 18): ", 0, 18);
+    }
+
+    if (first < 0 && algorithm != ALG_POWER)
+    {
+        return;
+    }
+
+    if (algorithm == ALG_POWER && second < 0)
+    {
+        return;
+    }
+
+    resetCallRecords();
+
+    if (algorithm == ALG_FACTORIAL)
+    {
+        result = factorial(first, 0);
+    }
+    else if (algorithm == ALG_FIBONACCI)
+    {
+        result = fibonacci(first, 0);
+    }
+    else if (algorithm == ALG_SUM)
+    {
+        result = sumNatural(first, 0);
+    }
+    else if (algorithm == ALG_POWER)
+    {
+        result = powerInteger(first, second, 0);
+    }
+
+    buildProof(algorithm, first, second, &proof);
+    printTwoPanels(algorithm, first, second, result, &proof);
+}
+
+
+void showMenu(void)
+{
+    printf("\n");
+    printf("=======================================================\n");
+    printf("                 RECURSION VISUALIZER                  \n");
+    printf("=======================================================\n");
+
+    printf("  Recursion is easy to run but hard to trust.\n");
+    printf("  Explore the call tree beside the induction proof.\n");
+
+    printf("=======================================================\n");
+
+    printf("\n");
+    printf("--------------- SELECT AN ALGORITHM ----------------\n");
+
+    printf("  1. Factorial (n!)\n");
+    printf("  2. Fibonacci\n");
+    printf("  3. Sum of N Natural Numbers\n");
+    printf("  4. Power Function (x^n)\n");
+    printf("  0. Exit\n");
+
+    printf("-------------------------------------------------------\n");
+}
+
 int main(void)
 {
     int choice;
