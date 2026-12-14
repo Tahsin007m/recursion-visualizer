@@ -382,4 +382,126 @@ int main(void)
 
     return 0;
 }
+/* ================================================================
+   PERSON 3 - INDUCTION-PROOF GENERATION
+   The proof is stored in a fixed-size array of text lines.
+   ================================================================ */
 
+void addProofLine(Proof *proof, const char *format, ...)
+{
+    va_list arguments;
+
+    if (proof->count >= MAX_PROOF_LINES)
+    {
+        return;
+    }
+
+    va_start(arguments, format);
+    vsnprintf(proof->lines[proof->count],
+              MAX_LINE_LENGTH, format, arguments);
+    va_end(arguments);
+
+    proof->count++;
+}
+
+void buildProof(Algorithm algorithm, int first, int second, Proof *proof)
+{
+    proof->count = 0;
+
+    if (algorithm == ALG_FACTORIAL)
+    {
+            addProofLine(proof, "PROOF BY MATHEMATICAL INDUCTION");
+            addProofLine(proof, "Statement P(n): factorial(n) returns n!.");
+            addProofLine(proof, "");
+            addProofLine(proof, "1. BASE CASE");
+            addProofLine(proof, "For n = 0, the function returns 1.");
+            addProofLine(proof, "Since 0! = 1, the base case is true.");
+            addProofLine(proof, "");
+            addProofLine(proof, "2. INDUCTIVE HYPOTHESIS");
+            addProofLine(proof, "Assume factorial(k) returns k! for");
+            addProofLine(proof, "some integer k >= 0.");
+            addProofLine(proof, "");
+            addProofLine(proof, "3. INDUCTIVE STEP");
+            addProofLine(proof, "For k + 1, the function returns:");
+            addProofLine(proof, "(k + 1) * factorial(k)");
+            addProofLine(proof, "By the hypothesis, this equals:");
+            addProofLine(proof, "(k + 1) * k! = (k + 1)!");
+            addProofLine(proof, "");
+            addProofLine(proof, "4. CONCLUSION");
+            addProofLine(proof, "Therefore P(k + 1) is true.");
+            addProofLine(proof, "By induction, factorial(n) is correct");
+            addProofLine(proof, "for every integer n >= 0.");
+    }
+    else if (algorithm == ALG_FIBONACCI)
+    {
+            addProofLine(proof, "PROOF BY STRONG INDUCTION");
+            addProofLine(proof, "Statement P(n): fibonacci(n) returns");
+            addProofLine(proof, "the mathematical Fibonacci value F(n).");
+            addProofLine(proof, "");
+            addProofLine(proof, "1. BASE CASES");
+            addProofLine(proof, "n = 0: function returns 0 = F(0).");
+            addProofLine(proof, "n = 1: function returns 1 = F(1).");
+            addProofLine(proof, "Both base cases are true.");
+            addProofLine(proof, "");
+            addProofLine(proof, "2. STRONG HYPOTHESIS");
+            addProofLine(proof, "Assume P(j) is true for every j");
+            addProofLine(proof, "such that 0 <= j < n.");
+            addProofLine(proof, "");
+            addProofLine(proof, "3. INDUCTIVE STEP");
+            addProofLine(proof, "For n >= 2, the function computes:");
+            addProofLine(proof, "fibonacci(n-1) + fibonacci(n-2).");
+            addProofLine(proof, "Both arguments are smaller than n.");
+            addProofLine(proof, "By the hypothesis, they equal");
+            addProofLine(proof, "F(n-1) and F(n-2).");
+            addProofLine(proof, "Their sum is F(n), by its definition.");
+            addProofLine(proof, "");
+            addProofLine(proof, "4. CONCLUSION");
+            addProofLine(proof, "Therefore P(n) is true for all n >= 0.");
+    }
+    else if (algorithm == ALG_SUM)
+    {
+            addProofLine(proof, "PROOF BY MATHEMATICAL INDUCTION");
+            addProofLine(proof, "Statement P(n): sum(n) returns");
+            addProofLine(proof, "1 + 2 + ... + n = n(n+1)/2.");
+            addProofLine(proof, "");
+            addProofLine(proof, "1. BASE CASE");
+            addProofLine(proof, "For n = 0, the function returns 0.");
+            addProofLine(proof, "The formula gives 0(1)/2 = 0.");
+            addProofLine(proof, "The base case is true.");
+            addProofLine(proof, "");
+            addProofLine(proof, "2. INDUCTIVE HYPOTHESIS");
+            addProofLine(proof, "Assume sum(k) = k(k+1)/2.");
+            addProofLine(proof, "");
+            addProofLine(proof, "3. INDUCTIVE STEP");
+            addProofLine(proof, "sum(k+1) = (k+1) + sum(k)");
+            addProofLine(proof, "= (k+1) + k(k+1)/2");
+            addProofLine(proof, "= (k+1)(k+2)/2");
+            addProofLine(proof, "This is the required formula for k+1.");
+            addProofLine(proof, "");
+            addProofLine(proof, "4. CONCLUSION");
+            addProofLine(proof, "By induction, the sum is correct");
+            addProofLine(proof, "for every integer n >= 0.");
+    }
+    else if (algorithm == ALG_POWER)
+    {
+        addProofLine(proof, "PROOF BY MATHEMATICAL INDUCTION");
+           
+            addProofLine(proof, "");
+            addProofLine(proof, "1. BASE CASE");
+            addProofLine(proof, "For n = 0, the function returns 1.");
+            addProofLine(proof, "Since x^0 = 1, the base case is true.");
+            addProofLine(proof, "");
+            addProofLine(proof, "2. INDUCTIVE HYPOTHESIS");
+            addProofLine(proof, "Assume power(x,k) returns x^k.");
+            addProofLine(proof, "");
+            addProofLine(proof, "3. INDUCTIVE STEP");
+            addProofLine(proof, "For k+1, the function computes:");
+            addProofLine(proof, "x * power(x,k)");
+            addProofLine(proof, "By the hypothesis, this equals:");
+            addProofLine(proof, "x * x^k = x^(k+1).");
+            addProofLine(proof, "");
+            addProofLine(proof, "4. CONCLUSION");
+            addProofLine(proof, "By induction, power(x,n) is correct");
+            addProofLine(proof, "for every integer n >= 0.");
+    }
+}
