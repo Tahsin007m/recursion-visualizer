@@ -224,6 +224,168 @@ long long powerInteger(int base, int exponent, int depth)
     return result;
 }
 
+/* ================================================================
+   PERSON 2 - CALL TREE FORMATTING AND TERMINAL DISPLAY
+   Displays recursive calls and induction proof side by side.
+   Uses the array of CallRecord structures.
+   ================================================================ */
+
+#define TREE_WIDTH 58
+#define PROOF_WIDTH 70
+
+const char *algorithmName(Algorithm algorithm)
+{
+    switch (algorithm)
+    {
+        case ALG_FACTORIAL: return "Factorial";
+        case ALG_FIBONACCI: return "Fibonacci";
+        case ALG_SUM: return "Sum of N Natural Numbers";
+        case ALG_POWER: return "Power Function";
+        default: return "Unknown";
+    }
+}
+
+/* Format one recursive call. */
+void makeCallLine(int index, char output[MAX_LINE_LENGTH])
+{
+    int i;
+    int position = 0;
+    CallRecord current = callRecords[index];
+
+    for (i = 0; i < current.depth && position < 30; i++)
+    {
+        output[position++] = ' ';
+        output[position++] = ' ';
+    }
+
+    output[position] = '\0';
+
+    if (current.algorithm == ALG_POWER)
+    {
+        snprintf(output + position,
+                 MAX_LINE_LENGTH - (size_t)position,
+                 "#%d CALL power(%d, %d) -> RETURN %lld",
+                 current.callID + 1,
+                 current.firstArgument,
+                 current.secondArgument,
+                 current.result);
+    }
+    else if (current.algorithm == ALG_FACTORIAL)
+    {
+        snprintf(output + position,
+                 MAX_LINE_LENGTH - (size_t)position,
+                 "#%d CALL factorial(%d) -> RETURN %lld",
+                 current.callID + 1,
+                 current.firstArgument,
+                 current.result);
+    }
+    else if (current.algorithm == ALG_FIBONACCI)
+    {
+        snprintf(output + position,
+                 MAX_LINE_LENGTH - (size_t)position,
+                 "#%d CALL fibonacci(%d) -> RETURN %lld",
+                 current.callID + 1,
+                 current.firstArgument,
+                 current.result);
+    }
+    else
+    {
+        snprintf(output + position,
+                 MAX_LINE_LENGTH - (size_t)position,
+                 "#%d CALL sum(%d) -> RETURN %lld",
+                 current.callID + 1,
+                 current.firstArgument,
+                 current.result);
+    }
+}
+
+/* Print the horizontal border. */
+void printPanelBorder(void)
+{
+    int i;
+
+    printf("+");
+
+    for (i = 0; i < TREE_WIDTH; i++)
+        printf("-");
+
+    printf("+");
+
+    for (i = 0; i < PROOF_WIDTH; i++)
+        printf("-");
+
+    printf("+\n");
+}
+
+/* Print one row in both panels. */
+void printPanelRow(const char *left, const char *right)
+{
+    printf("| %-*.*s | %-*.*s |\n",
+           TREE_WIDTH, TREE_WIDTH, left,
+           PROOF_WIDTH, PROOF_WIDTH, right);
+}
+
+/* Display the complete call tree and proof. */
+void printTwoPanels(Algorithm algorithm, int first, int second,
+                    long long result, const Proof *proof)
+{
+    int i;
+    int totalRows;
+    char leftLine[MAX_LINE_LENGTH];
+
+    (void)algorithm;
+    (void)first;
+    (void)second;
+
+    totalRows = callCount;
+
+    if (proof->count > totalRows)
+        totalRows = proof->count;
+
+    printf("\n");
+
+    /* Top border */
+    printPanelBorder();
+
+    /* Panel headings */
+    printPanelRow("RECURSIVE CALL TREE",
+                  "MATHEMATICAL INDUCTION PROOF");
+
+    /* Separator */
+    printPanelBorder();
+
+    /* Display both panels together. */
+    for (i = 0; i < totalRows; i++)
+    {
+        leftLine[0] = '\0';
+
+        /* Left side: recursive calls */
+        if (i < callCount)
+        {
+            makeCallLine(i, leftLine);
+        }
+
+        /* Right side: existing proof lines */
+        if (i < proof->count)
+        {
+            printPanelRow(leftLine, proof->lines[i]);
+        }
+        else
+        {
+            printPanelRow(leftLine, "");
+        }
+    }
+
+    /* Bottom border */
+    printPanelBorder();
+
+    printf("\n");
+    printf("Final Result: %lld\n", result);
+    printf("Total Recursive Calls: %d\n", callCount);
+    printf("Maximum Recursion Depth: %d\n", maximumDepth);
+    printf("\n");
+}
+
 
 /* ================================================================
    PERSON 4 - MENU, INPUT VALIDATION, AND INTEGRATION
